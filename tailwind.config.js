@@ -8,10 +8,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // "lime" is the brand yellow. The name is kept so existing classes still work.
         lime: {
-          DEFAULT: "#C9F24C",
-          soft: "#E4FBA6",
-          deep: "#A8D62F",
+          DEFAULT: "#FAD701",
+          soft: "#FCE87A",
+          deep: "#8A6D00",
+          hover: "#E8C700",
         },
         ink: {
           DEFAULT: "#08080A",
@@ -21,6 +23,7 @@ module.exports = {
         haze: {
           violet: "#6D3BFF",
           magenta: "#FF4D9D",
+          cyan: "#00D1FF",
           deep: "#120A2E",
         },
         cloud: "#F2F2F2",
