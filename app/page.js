@@ -192,7 +192,7 @@ export default function HomePage() {
               <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">{p.body}</p>
             </div>
           ))}
-          <PhotoTile src="/gallery/edition-13/DSC01537.jpg" alt="The booth packed out at Rave Realm Anniversary 3.0" caption="Anniversary 3.0" className="min-h-[260px]" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" />
+          <PhotoTile src="/gallery/edition-13/DSC01537.jpg" alt="The booth packed out at Rave Realm Anniversary 3.0" className="min-h-[260px]" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" />
         </div>
       </section>
 
