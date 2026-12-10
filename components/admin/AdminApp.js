@@ -269,6 +269,7 @@ export default function AdminApp() {
                           Order {o.reference}
                           {o.channel ? ` · paid by ${o.channel}` : ""}
                         </p>
+                        {o.status === "paid" ? <ShareTickets order={o} /> : null}
                         {o.tickets.length === 0 ? (
                           <p className="text-[12px] text-ink-muted">No tickets — this order wasn&apos;t paid.</p>
                         ) : (
@@ -309,6 +310,41 @@ export default function AdminApp() {
           }}
         />
       ) : null}
+    </div>
+  );
+}
+
+/** Lets staff resend a buyer their ticket page (no email set up yet). */
+function ShareTickets({ order }) {
+  const [copied, setCopied] = useState(false);
+  const link = `${window.location.origin}/tickets/order/${order.reference}`;
+  const message = `Hi ${order.buyer_name.split(" ")[0]}, here are your Rave Realm tickets for Edition ${order.edition}. Show the QR codes at the door: ${link}`;
+  // Nigerian numbers like 0803… become 234803… for WhatsApp
+  let phone = String(order.phone || "").replace(/\D/g, "");
+  if (phone.startsWith("0")) phone = "234" + phone.slice(1);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch {
+      window.prompt("Copy this ticket link:", link);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  const btn = "rounded-full px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em]";
+  return (
+    <div className="mb-3 flex flex-wrap gap-2">
+      <button type="button" onClick={copy} className={`${btn} bg-ink text-white`}>
+        {copied ? "Link copied" : "Copy ticket link"}
+      </button>
+      <a href={`https://wa.me/${phone.length >= 10 ? phone : ""}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" className={`${btn} bg-[#25D366] text-white`}>
+        Send on WhatsApp
+      </a>
+      <a href={link} target="_blank" rel="noreferrer" className={`${btn} border border-ink/15 text-ink/70`}>
+        Open tickets
+      </a>
     </div>
   );
 }

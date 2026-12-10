@@ -199,7 +199,7 @@ export default function TicketSelector() {
                   required
                   type="email"
                   autoComplete="email"
-                  placeholder="Email — your tickets go here"
+                  placeholder="Email address"
                   aria-label="Email"
                   value={buyer.email}
                   onChange={(ev) => setBuyer({ ...buyer, email: ev.target.value })}
@@ -208,7 +208,7 @@ export default function TicketSelector() {
                   className={field}
                   type="tel"
                   autoComplete="tel"
-                  placeholder="Phone (optional)"
+                  placeholder="WhatsApp number (optional)"
                   aria-label="Phone"
                   value={buyer.phone}
                   onChange={(ev) => setBuyer({ ...buyer, phone: ev.target.value })}
