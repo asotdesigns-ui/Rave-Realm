@@ -88,8 +88,8 @@ export default function AboutPage() {
               bought our own.
             </p>
             <p>
-              Thirteen editions in, the rules are the same ones we wrote on the first night: residents open and close,
-              water is free, and the floor belongs to whoever showed up to dance.
+              Thirteen editions in, the rules are the same ones we wrote on the first night: residents open and close
+              and the floor belongs to whoever showed up to dance.
             </p>
           </div>
         </div>

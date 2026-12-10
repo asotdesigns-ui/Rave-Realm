@@ -70,7 +70,7 @@ const PILLARS = [
   {
     icon: <Floor />,
     title: "The Floor",
-    body: "Welfare crew in green, water free all night, and cameras welcome. Film it, post it, tag @raverealm_. The floor belongs to whoever showed up to dance.",
+    body: "Welfare crew in green and cameras welcome. Film it, post it, tag @raverealm_. The floor belongs to whoever showed up to dance.",
   },
 ];
 
