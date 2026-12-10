@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TIERS, BOOKING_FEE, CHECKOUT_URL, NEXT_EDITION, SITE, formatNaira } from "@/lib/site";
+import { TIERS, BOOKING_FEE, MAX_PER_TIER, NEXT_EDITION, SITE, formatNaira } from "@/lib/site";
 import { Check, Minus, Plus, Ticket } from "./Icons";
 
 const BADGE = {
@@ -20,16 +20,42 @@ const STATUS_LABEL = {
 
 export default function TicketSelector() {
   const [qty, setQty] = useState({});
+  const [buyer, setBuyer] = useState({ name: "", email: "", phone: "" });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const e = NEXT_EDITION;
 
   const buyable = (t) => t.price != null && (t.status === "available" || t.status === "limited");
-  const set = (id, n) => setQty((q) => ({ ...q, [id]: Math.max(0, Math.min(10, n)) }));
+  const set = (id, n) => setQty((q) => ({ ...q, [id]: Math.max(0, Math.min(MAX_PER_TIER, n)) }));
 
   const subtotal = TIERS.reduce((s, t) => s + (buyable(t) ? (qty[t.id] || 0) * t.price : 0), 0);
-  const fee = subtotal * BOOKING_FEE;
+  const fee = Math.round(subtotal * BOOKING_FEE);
   const total = subtotal + fee;
   const count = Object.values(qty).reduce((a, b) => a + b, 0);
   const anyLive = TIERS.some(buyable);
+
+  async function checkout(ev) {
+    ev.preventDefault();
+    if (busy || count === 0) return;
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...buyer, items: qty }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) throw new Error(data.error || "Something went wrong. Please try again.");
+      window.location.assign(data.url);
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+    }
+  }
+
+  const field =
+    "w-full rounded-full border border-ink/15 bg-white px-4 py-2.5 text-[13px] text-ink outline-none placeholder:text-ink/35 focus:border-ink/40";
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr] lg:items-start">
@@ -133,7 +159,7 @@ export default function TicketSelector() {
                 ))}
               </ul>
             ) : (
-              <p>Pick a tier to start. Tickets are held for 10 minutes once you reach checkout.</p>
+              <p>Pick a tier to start. You&apos;ll pay securely with Paystack, and your QR tickets appear right after.</p>
             )
           ) : (
             <p>Tickets for Edition {e.number} go on sale soon. {e.ticketsNote}</p>
@@ -155,16 +181,51 @@ export default function TicketSelector() {
           </div>
         </dl>
 
-        {anyLive && CHECKOUT_URL ? (
-          <a
-            href={count > 0 ? CHECKOUT_URL : undefined}
-            aria-disabled={count === 0}
-            className={`mt-5 flex w-full items-center justify-center gap-2 rounded-full py-3 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors ${
-              count > 0 ? "bg-lime text-ink hover:bg-lime-hover" : "pointer-events-none bg-ink/10 text-ink/40"
-            }`}
-          >
-            <Ticket /> {count > 0 ? "Continue to checkout" : "Select tickets"}
-          </a>
+        {anyLive ? (
+          <form onSubmit={checkout} className="mt-5 space-y-2.5">
+            {count > 0 ? (
+              <>
+                <input
+                  className={field}
+                  required
+                  autoComplete="name"
+                  placeholder="Full name"
+                  aria-label="Full name"
+                  value={buyer.name}
+                  onChange={(ev) => setBuyer({ ...buyer, name: ev.target.value })}
+                />
+                <input
+                  className={field}
+                  required
+                  type="email"
+                  autoComplete="email"
+                  placeholder="Email — your tickets go here"
+                  aria-label="Email"
+                  value={buyer.email}
+                  onChange={(ev) => setBuyer({ ...buyer, email: ev.target.value })}
+                />
+                <input
+                  className={field}
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="Phone (optional)"
+                  aria-label="Phone"
+                  value={buyer.phone}
+                  onChange={(ev) => setBuyer({ ...buyer, phone: ev.target.value })}
+                />
+              </>
+            ) : null}
+            {error ? <p className="px-1 text-[12px] text-[#C0262D]" role="alert">{error}</p> : null}
+            <button
+              type="submit"
+              disabled={count === 0 || busy}
+              className={`flex w-full items-center justify-center gap-2 rounded-full py-3 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors ${
+                count > 0 && !busy ? "bg-lime text-ink hover:bg-lime-hover" : "bg-ink/10 text-ink/40"
+              }`}
+            >
+              <Ticket /> {count === 0 ? "Select tickets" : busy ? "Opening Paystack…" : `Pay ${formatNaira(total)}`}
+            </button>
+          </form>
         ) : (
           <a
             href={SITE.instagram}
@@ -177,7 +238,7 @@ export default function TicketSelector() {
         )}
 
         <p className="mt-4 text-[10px] leading-relaxed text-ink-muted">
-          18+ only. Card payments are handled by our checkout provider — we never see your card details.
+          18+ only. Payments are handled by Paystack — we never see your card details.
         </p>
       </aside>
     </div>
