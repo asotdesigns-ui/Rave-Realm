@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { TIERS, BOOKING_FEE, MAX_PER_TIER, NEXT_EDITION, SITE, formatNaira } from "@/lib/site";
+import { TIERS, BOOKING_FEE, BOOKING_FEE_LABEL, MAX_PER_TIER, NEXT_EDITION, SITE, formatNaira } from "@/lib/site";
 import { Check, Minus, Plus, Ticket } from "./Icons";
 
 const BADGE = {
@@ -96,7 +96,7 @@ export default function TicketSelector() {
                     {t.price != null ? (
                       <>
                         {formatNaira(t.price)} {t.perTable ? "per table" : "per person"} · plus{" "}
-                        {Math.round(BOOKING_FEE * 100)}% booking fee
+                        {BOOKING_FEE_LABEL} booking fee
                       </>
                     ) : (
                       "Price announced soon"
@@ -183,7 +183,7 @@ export default function TicketSelector() {
             <dd className="tabular-nums">{formatNaira(subtotal)}</dd>
           </div>
           <div className="flex justify-between text-ink/70">
-            <dt>Booking fee ({Math.round(BOOKING_FEE * 100)}%)</dt>
+            <dt>Booking fee ({BOOKING_FEE_LABEL})</dt>
             <dd className="tabular-nums">{formatNaira(fee)}</dd>
           </div>
           <div className="flex items-end justify-between pt-4">
