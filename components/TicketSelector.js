@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TIERS, BOOKING_FEE, MAX_PER_TIER, NEXT_EDITION, SITE, formatNaira } from "@/lib/site";
 import { Check, Minus, Plus, Ticket } from "./Icons";
 
@@ -23,9 +23,15 @@ export default function TicketSelector() {
   const [buyer, setBuyer] = useState({ name: "", email: "", phone: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // /tickets?preview=1 lets staff test checkout before tiers go on sale (works with Paystack test keys only)
+  const [preview, setPreview] = useState(false);
+  useEffect(() => {
+    setPreview(new URLSearchParams(window.location.search).get("preview") === "1");
+  }, []);
   const e = NEXT_EDITION;
 
-  const buyable = (t) => t.price != null && (t.status === "available" || t.status === "limited");
+  const buyable = (t) =>
+    t.price != null && (t.status === "available" || t.status === "limited" || (preview && t.status === "soon"));
   const set = (id, n) => setQty((q) => ({ ...q, [id]: Math.max(0, Math.min(MAX_PER_TIER, n)) }));
 
   const subtotal = TIERS.reduce((s, t) => s + (buyable(t) ? (qty[t.id] || 0) * t.price : 0), 0);
@@ -43,7 +49,7 @@ export default function TicketSelector() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...buyer, items: qty }),
+        body: JSON.stringify({ ...buyer, items: qty, preview }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.url) throw new Error(data.error || "Something went wrong. Please try again.");
@@ -59,6 +65,11 @@ export default function TicketSelector() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+      {preview ? (
+        <p className="rounded-[14px] bg-[#F5A300]/15 px-4 py-3 text-[12px] text-ink lg:col-span-2">
+          <strong>Test preview.</strong> Tiers marked &ldquo;soon&rdquo; can be bought here with Paystack test cards only. The public tickets page is unchanged.
+        </p>
+      ) : null}
       <div className="space-y-3">
         {TIERS.map((t, i) => {
           const live = buyable(t);

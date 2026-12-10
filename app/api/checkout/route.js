@@ -27,13 +27,17 @@ export async function POST(req) {
   if (!EMAIL_RE.test(email) || email.length > 160) return fail("Enter a valid email address.");
   if (phone && !/^\+?[0-9 ()-]{7,20}$/.test(phone)) return fail("Enter a valid phone number.");
 
+  // Test preview: "soon" tiers can be bought only while Paystack is on a test key.
+  const testMode = String(process.env.PAYSTACK_SECRET_KEY).startsWith("sk_test_");
+  const allowSoon = testMode && body.preview === true;
+
   // Prices always come from the server copy of the tiers, never from the browser.
   const items = [];
   for (const [tierId, raw] of Object.entries(body.items ?? {})) {
     const qty = Number(raw);
     if (!qty) continue;
     const t = TIERS.find((x) => x.id === tierId);
-    if (!t || t.price == null || !["available", "limited"].includes(t.status)) return fail("One of those tiers isn't on sale.");
+    if (!t || t.price == null || !(["available", "limited"].includes(t.status) || (allowSoon && t.status === "soon"))) return fail("One of those tiers isn't on sale.");
     if (!Number.isInteger(qty) || qty < 0 || qty > MAX_PER_TIER) return fail("Invalid ticket quantity.");
     items.push({ tierId: t.id, name: t.name, qty, price: t.price, admits: t.admits ?? 1 });
   }
