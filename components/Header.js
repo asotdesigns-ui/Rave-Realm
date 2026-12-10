@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV, SITE } from "@/lib/site";
-import { Logo, Menu, Close } from "./Icons";
+import { Menu, Close } from "./Icons";
+import BrandLogo from "./BrandLogo";
 import Button from "./Button";
 
 export default function Header() {
@@ -15,10 +16,9 @@ export default function Header() {
 
   return (
     <header className="relative z-40">
-      <div className="container-x flex items-center justify-between py-6">
-        <Link href="/" className="flex items-center gap-2.5 text-white">
-          <Logo />
-          <span className="font-display text-[17px] font-semibold tracking-[-0.02em]">{SITE.name}</span>
+      <div className="container-x flex items-center justify-between py-4">
+        <Link href="/" className="block shrink-0" aria-label={`${SITE.name} home`}>
+          <BrandLogo height={70} priority />
         </Link>
 
         <nav className="hidden items-center gap-9 md:flex" aria-label="Main">

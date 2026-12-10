@@ -34,7 +34,7 @@ const RULES = [
 
 const TIMELINE = [
   { year: "2023", title: "First Realm", body: "180 people in a Yaba warehouse, one hired stack, tickets sold by DM." },
-  { year: "2024", title: "The residency", body: "Went bi-monthly. Nnamdí and Sànyà became residents. First sell-out in under 48 hours." },
+  { year: "2024", title: "The residency", body: "Went bi-monthly and built the residency around our own DJs. First sell-out in under 48 hours." },
   { year: "2025", title: "Own the sound", body: "Bought the sound system. Added the welfare crew and the phones-down rule." },
   {
     year: "2026",
@@ -43,13 +43,10 @@ const TIMELINE = [
   },
 ];
 
-const CREW = [
-  { name: "Tobi A.", role: "Founder / bookings" },
-  { name: "Nnamdí", role: "Resident DJ" },
-  { name: "Sànyà", role: "Resident DJ" },
-  { name: "Ife O.", role: "Production & sound" },
-  { name: "Zara M.", role: "Floor welfare lead" },
-  { name: "Kelechi", role: "Visuals & lighting" },
+const RESIDENTS = [
+  { name: "Bazz", role: "Resident DJ", note: "Afrobeat" },
+  { name: "Fixus", role: "Resident DJ", note: "Afro House / 3 Step" },
+  { name: "Joebezt", role: "Resident hypeman", note: "On the mic all night" },
 ];
 
 export default function AboutPage() {
@@ -141,19 +138,22 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      {/* Crew */}
+      {/* Residents */}
       <section className="container-x">
         <div className="text-center">
-          <p className="eyebrow">The crew</p>
-          <h2 className="display mx-auto mt-5 max-w-[16ch] text-[36px] sm:text-[48px]">Six people, one green wristband each</h2>
+          <p className="eyebrow">The residents</p>
+          <h2 className="display mx-auto mt-5 max-w-[16ch] text-[36px] sm:text-[48px]">The people who run the room</h2>
+          <p className="mt-4 text-[14px] text-ink-muted">They open and close every Realm. Guests play in between.</p>
         </div>
-        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {CREW.map((c) => (
+        <div className="mt-12 grid gap-3 sm:grid-cols-3">
+          {RESIDENTS.map((c) => (
             <div key={c.name} className="overflow-hidden rounded-[18px] bg-cloud">
-              <PhotoTile caption={c.name} className="h-[200px] rounded-none" />
+              <PhotoTile caption={c.name} className="h-[240px] rounded-none" />
               <div className="p-5">
-                <p className="font-display text-[16px] font-semibold tracking-[-0.02em]">{c.name}</p>
-                <p className="mt-0.5 text-[12px] text-ink-muted">{c.role}</p>
+                <p className="font-display text-[18px] font-semibold tracking-[-0.02em]">{c.name}</p>
+                <p className="mt-0.5 text-[12px] text-ink-muted">
+                  {c.role} · {c.note}
+                </p>
               </div>
             </div>
           ))}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import HeroShell from "@/components/HeroShell";
 import Marquee from "@/components/Marquee";
 import Button from "@/components/Button";
@@ -198,9 +199,13 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <p className="eyebrow">Partners</p>
             {PARTNERS.map((p) => (
-              <span key={p} className="font-display text-[20px] font-semibold tracking-[-0.02em] text-ink/70">
-                {p}
-              </span>
+              <a key={p.name} href={p.url} target="_blank" rel="noreferrer" className="block opacity-80 transition-opacity hover:opacity-100">
+                {p.logo ? (
+                  <Image src={p.logo} alt={p.name} width={152} height={40} className="h-10 w-auto object-contain" />
+                ) : (
+                  <span className="font-display text-[20px] font-semibold tracking-[-0.02em] text-ink/70">{p.name}</span>
+                )}
+              </a>
             ))}
           </div>
           <Button href={`mailto:${SITE.email}?subject=Partnering%20with%20Rave%20Realm`} variant="dark" size="sm">

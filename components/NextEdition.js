@@ -1,4 +1,4 @@
-import { NEXT_EDITION, LINEUP } from "@/lib/site";
+import { NEXT_EDITION, LINEUP, LINEUP_TBA } from "@/lib/site";
 import { Clock, Pin, Ticket } from "./Icons";
 import Button from "./Button";
 
@@ -49,50 +49,48 @@ export default function NextEdition() {
         <div className="glass rounded-[22px] p-6 sm:p-8">
           <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/50">Running order</p>
 
-          {LINEUP.length > 0 ? (
-            <>
-              <ul className="mt-4 divide-y divide-white/10">
-                {LINEUP.map((a) => (
-                  <li key={a.name} className="flex items-center justify-between py-4">
-                    <div>
-                      <p className="font-display text-[18px] font-semibold tracking-[-0.02em] text-white">{a.name}</p>
-                      <p className="text-[11px] text-white/50">
-                        {[a.role, a.genre].filter(Boolean).join(" — ")}
-                      </p>
-                    </div>
-                    {a.time ? (
-                      <span className="rounded-full bg-lime/15 px-2.5 py-1 text-[10px] font-medium text-lime">{a.time}</span>
-                    ) : (
-                      <span className="h-1 w-5 rounded-full bg-white/20" />
+          <ul className="mt-4 divide-y divide-white/10">
+            {LINEUP.map((a) => (
+              <li key={a.name} className="flex items-center justify-between gap-4 py-4">
+                <div>
+                  <p className="font-display text-[18px] font-semibold tracking-[-0.02em] text-white">
+                    {a.name}
+                    {a.headliner && (
+                      <span className="ml-2 rounded-full bg-lime px-2 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-[0.14em] text-ink">
+                        Headliner
+                      </span>
                     )}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 text-[11px] leading-relaxed text-white/45">
-                Set times can shift by up to 30 minutes on the night.
-              </p>
-            </>
-          ) : (
-            <>
-              <ul className="mt-4 divide-y divide-white/10" aria-hidden="true">
-                {[68, 52, 60, 44, 56].map((w, i) => (
-                  <li key={i} className="flex items-center justify-between py-4">
-                    <div>
-                      <span className="block h-3.5 rounded-full bg-white/15" style={{ width: `${w * 2.2}px` }} />
-                      <span className="mt-2 block h-2 w-20 rounded-full bg-white/10" />
-                    </div>
-                    <span className="h-5 w-14 rounded-full bg-white/10" />
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 font-display text-[20px] font-semibold tracking-[-0.02em] text-white">
-                Lineup announced soon
-              </p>
-              <p className="mt-1 text-[12px] leading-relaxed text-white/55">
-                Residents open and close every Realm. Follow along on Instagram for the reveal.
-              </p>
-            </>
-          )}
+                  </p>
+                  <p className="text-[11px] text-white/50">{[a.role, a.genre].filter(Boolean).join(" — ")}</p>
+                </div>
+                {a.time ? (
+                  <span className="shrink-0 rounded-full bg-lime/15 px-2.5 py-1 text-[10px] font-medium text-lime">
+                    {a.time}
+                  </span>
+                ) : (
+                  <span className="shrink-0 rounded-full border border-white/15 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-white/55">
+                    {/resident/i.test(a.role ?? "") ? "Resident" : "Guest"}
+                  </span>
+                )}
+              </li>
+            ))}
+            {LINEUP_TBA && (
+              <li className="flex items-center justify-between gap-4 py-4">
+                <div>
+                  <p className="font-display text-[18px] font-semibold tracking-[-0.02em] text-white/45">
+                    {LINEUP_TBA.title}
+                  </p>
+                  <p className="text-[11px] text-white/45">{LINEUP_TBA.note}</p>
+                </div>
+                <span className="shrink-0 rounded-full border border-dashed border-white/25 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-white/45">
+                  TBA
+                </span>
+              </li>
+            )}
+          </ul>
+          <p className="mt-5 text-[11px] leading-relaxed text-white/45">
+            Residents open and close every Realm. Set times are announced the week of the event.
+          </p>
         </div>
       </div>
     </section>
