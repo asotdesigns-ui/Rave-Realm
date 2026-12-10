@@ -95,7 +95,8 @@ export default function GalleryGrid({ editions }) {
                   src={p.src}
                   caption={p.caption}
                   alt={`${p.caption ? p.caption + " — " : ""}${e.title}, Rave Realm`}
-                  className={p.tall ? "row-span-2" : ""}
+                  className={[p.tall && "row-span-2", p.wide && "col-span-2"].filter(Boolean).join(" ")}
+                  sizes={p.wide ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 50vw"}
                   priority={i < 3}
                 />
               ))}

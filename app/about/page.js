@@ -72,7 +72,7 @@ export default function AboutPage() {
 
       {/* Story */}
       <section className="container-x grid gap-10 py-20 sm:py-28 lg:grid-cols-2 lg:items-center">
-        <PhotoTile caption="First warehouse, 2023" className="min-h-[340px] sm:min-h-[420px]" />
+        <PhotoTile src="/gallery/edition-13/DSC01103.jpg" alt="The Our Journey So Far wall at Rave Realm Anniversary 3.0" caption="Our journey so far · Anniversary 3.0" className="min-h-[340px] sm:min-h-[420px]" sizes="(min-width: 1024px) 50vw, 100vw" />
         <div>
           <p className="eyebrow">Our story</p>
           <h2 className="display mt-5 text-[34px] sm:text-[44px]">Built by people who kept leaving parties early</h2>
