@@ -27,8 +27,8 @@ export default function TicketsPage() {
     },
     {
       icon: <Floor />,
-      title: "Phones down after 1 AM",
-      body: "No filming on the main floor from 1am. Bar and courtyard are fair game. Our photographers cover the rest.",
+      title: "Film it, tag us",
+      body: "Record the night and tag @raverealm_ on all your socials. Our photographers shoot every edition too.",
     },
   ];
 

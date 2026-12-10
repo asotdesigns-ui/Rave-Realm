@@ -70,7 +70,7 @@ const PILLARS = [
   {
     icon: <Floor />,
     title: "The Floor",
-    body: "Phones down after 1am, welfare crew in green, water free all night. The floor belongs to whoever showed up to dance.",
+    body: "Welfare crew in green, water free all night, and cameras welcome. Film it, post it, tag @raverealm_. The floor belongs to whoever showed up to dance.",
   },
 ];
 
@@ -140,11 +140,16 @@ export default function HomePage() {
                   <span key={c} className={`h-6 w-6 rounded-full border-2 border-cloud ${c}`} />
                 ))}
               </div>
-              <blockquote className="mt-4 text-[13px] leading-relaxed text-ink/80">
-                &ldquo;The only party in Lagos where nobody is filming and everybody is dancing. I planned my whole quarter
-                around the next date.&rdquo;
-              </blockquote>
-              <p className="mt-3 text-[11px] text-ink-muted">Adaeze · Editions 04 — 08</p>
+              <p className="mt-4 font-display text-[18px] font-semibold leading-snug tracking-[-0.02em] text-ink">
+                Film it. Post it. Tag us.
+              </p>
+              <p className="mt-2 text-[13px] leading-relaxed text-ink/75">
+                Record the night and tag{" "}
+                <a href={SITE.instagram} target="_blank" rel="noreferrer" className="font-medium text-ink underline underline-offset-2">
+                  {SITE.instagramHandle}
+                </a>{" "}
+                on all your socials.
+              </p>
             </div>
           </div>
 

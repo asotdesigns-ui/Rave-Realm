@@ -136,7 +136,7 @@ export default function TicketSelector() {
               <p>Pick a tier to start. Tickets are held for 10 minutes once you reach checkout.</p>
             )
           ) : (
-            <p>Tiers and prices for Edition {e.number} haven&apos;t dropped yet. {e.ticketsNote}</p>
+            <p>Tickets for Edition {e.number} go on sale soon. {e.ticketsNote}</p>
           )}
         </div>
 
@@ -177,8 +177,7 @@ export default function TicketSelector() {
         )}
 
         <p className="mt-4 text-[10px] leading-relaxed text-ink-muted">
-          18+ only. Bring the ID that matches the booking name. Card payments are handled by our checkout provider — we
-          never see your card details.
+          18+ only. Card payments are handled by our checkout provider — we never see your card details.
         </p>
       </aside>
     </div>

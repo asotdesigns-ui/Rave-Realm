@@ -20,8 +20,8 @@ export default function GalleryPage() {
             Every edition, <span className="text-lime">one floor</span>
           </h1>
           <p className="mx-auto mt-6 max-w-[48ch] text-[15px] leading-relaxed text-white/70">
-            Our photographers shoot every edition and everything lands here within a week. Phones stay down on the floor
-            after 1am — this is why.
+            Our photographers shoot every edition and everything lands here within a week. Got your own clips? Tag{" "}
+            {SITE.instagramHandle} on all your socials.
           </p>
         </div>
       </HeroShell>

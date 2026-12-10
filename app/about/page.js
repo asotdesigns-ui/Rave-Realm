@@ -24,7 +24,7 @@ const RULES = [
   },
   {
     title: "The floor sets the rules",
-    body: "No filming after 1am, no pushing to the front, no tolerance for anyone making the room smaller. Welfare crew is always visible.",
+    body: "No pushing to the front, no tolerance for anyone making the room smaller. Welfare crew is always visible — and cameras are welcome.",
   },
   {
     title: "Local first, always",
@@ -35,7 +35,7 @@ const RULES = [
 const TIMELINE = [
   { year: "2023", title: "First Realm", body: "180 people in a Yaba warehouse, one hired stack, tickets sold by DM." },
   { year: "2024", title: "The residency", body: "Went bi-monthly and built the residency around our own DJs. First sell-out in under 48 hours." },
-  { year: "2025", title: "Own the sound", body: "Bought the sound system. Added the welfare crew and the phones-down rule." },
+  { year: "2025", title: "Own the sound", body: "Bought the sound system and added the welfare crew." },
   {
     year: "2026",
     title: "Three years in",
@@ -79,7 +79,7 @@ export default function AboutPage() {
           <div className="mt-6 space-y-4 text-[14px] leading-relaxed text-ink/75">
             <p>
               Lagos has no shortage of nights out. What it had less of, in 2023, was a room where the sound was worth
-              standing in front of and nobody was filming over your shoulder. So we borrowed a stack, found a warehouse in
+              standing in front of. So we borrowed a stack, found a warehouse in
               Yaba, and sold 180 tickets through Instagram DMs.
             </p>
             <p>

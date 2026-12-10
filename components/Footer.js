@@ -14,8 +14,8 @@ export default function Footer() {
               <BrandLogo height={100} />
             </Link>
             <p className="mt-5 max-w-[34ch] text-[13px] leading-relaxed text-white/60">
-              Rave Realm is a bi-monthly rave series — six nights a year, one sound system, no phones on the floor
-              after 1am.
+              Rave Realm is a bi-monthly rave series — six nights a year, one sound system. Film it and tag{" "}
+              {SITE.instagramHandle}.
             </p>
             <div className="mt-7">
               <Button href="/tickets" size="sm">
