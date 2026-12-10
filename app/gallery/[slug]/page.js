@@ -4,7 +4,7 @@ import HeroShell from "@/components/HeroShell";
 import EditionPhotos from "@/components/EditionPhotos";
 import MailingCTA from "@/components/MailingCTA";
 import Footer from "@/components/Footer";
-import { EDITIONS, editionSlug, pad2 } from "@/lib/gallery";
+import { EDITIONS, editionSlug } from "@/lib/gallery";
 import { SITE } from "@/lib/site";
 
 const withPhotos = EDITIONS.filter((e) => e.photos.length > 0);
@@ -37,10 +37,10 @@ export default function EditionGalleryPage({ params }) {
     <>
       <HeroShell>
         <div className="container-x pb-16 pt-10 text-center sm:pb-20 sm:pt-14">
-          <p className="eyebrow eyebrow-light">{e.number ? `Edition ${pad2(e.number)}` : "Gallery"}</p>
+          <p className="eyebrow eyebrow-light">Gallery</p>
           <h1 className="display mx-auto mt-5 animate-rise text-[44px] text-white sm:text-[64px] lg:text-[76px]">{e.title}</h1>
           <p className="mx-auto mt-6 text-[15px] text-white/70">
-            {[e.date, e.venue].filter(Boolean).join(" · ")} · {e.photos.length} photos
+            {[e.date, e.venue].filter(Boolean).join(" · ")}
           </p>
         </div>
       </HeroShell>

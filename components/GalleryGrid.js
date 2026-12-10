@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { editionSlug, pad2 } from "@/lib/gallery";
+import { editionSlug } from "@/lib/gallery";
 import PhotoTile from "./PhotoTile";
 
 const PREVIEW = 5;
@@ -31,7 +31,7 @@ export default function GalleryGrid({ editions }) {
               href={`#${editionSlug(e)}`}
               className="text-[12px] text-ink-muted underline-offset-4 hover:text-ink hover:underline"
             >
-              {e.number ? `Edition ${pad2(e.number)}` : e.title}
+              {e.title}
             </a>
           ))}
         </nav>
@@ -86,9 +86,6 @@ export function EditionHeader({ edition: e, href, as: Tag = "h2" }) {
   return (
     <div className="flex flex-col gap-2 border-b border-ink/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        {e.number && (
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-lime-deep">Edition {pad2(e.number)}</p>
-        )}
         <Tag className="display mt-2 text-[28px] sm:text-[34px]">
           {href ? (
             <Link href={href} className="hover:underline hover:underline-offset-4">
@@ -100,7 +97,7 @@ export function EditionHeader({ edition: e, href, as: Tag = "h2" }) {
         </Tag>
       </div>
       <p className="text-[12px] text-ink-muted">
-        {[e.date, e.venue].filter(Boolean).join(" · ")} · {e.photos.length} photo{e.photos.length === 1 ? "" : "s"}
+        {[e.date, e.venue].filter(Boolean).join(" · ")}
       </p>
     </div>
   );
